@@ -9,7 +9,7 @@ export function useLogin() {
     return useMutation({
         mutationFn: async (payload: LoginFormValues) => authApi.login(payload),
         onSuccess: (response: AuthResponse) => {
-            login(response.user);
+            login(response);
         },
     });
 }

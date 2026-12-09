@@ -1,10 +1,11 @@
 import { create } from 'zustand/react';
 import { persist } from 'zustand/middleware';
-import type { UserResponse } from '@/features/auth/types/auth.type.ts';
+import type { AuthResponse, UserResponse } from '@/features/auth/types/auth.type.ts';
 
 interface AuthState {
     user?: UserResponse | null;
-    login: (user: UserResponse) => void;
+    token: string | null;
+    login: (user: AuthResponse) => void;
     logout: () => void;
 }
 
@@ -12,13 +13,15 @@ export const useAuthStore = create<AuthState>()(
     persist(
         (set) => ({
             user: null,
-            login: (user) => set({ user }),
-            logout: () => set({ user: null }),
+            token: null,
+            login: ({ user, token }: AuthResponse) => set({ user, token }),
+            logout: () => set({ user: null, token: null }),
         }),
         {
             name: 'auth-store',
             partialize: (state) => ({
                 user: state.user,
+                token: state.token,
             }),
         },
     ),

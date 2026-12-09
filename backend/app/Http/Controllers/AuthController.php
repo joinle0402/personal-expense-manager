@@ -16,7 +16,7 @@ class AuthController extends Controller
     public function register(RegisterRequest $request): JsonResponse
     {
         $user = User::create($request->validated());
-        $token = $user->createToken('auth_token')->plainTextToken;
+        $token = $user->createToken('expense-manager')->plainTextToken;
         return response()->json(compact('token','user'));
     }
 
@@ -24,7 +24,7 @@ class AuthController extends Controller
     {
         $user = User::where('email', $request->email)->first();
         throwIf(!$user || !Hash::check($request->password, $user->password), 'Email hoặc mật khẩu không đúng', StatusCode::HTTP_UNAUTHORIZED);
-        $token = $user->createToken('auth_token')->plainTextToken;
+        $token = $user->createToken('expense-manager')->plainTextToken;
         return response()->json(compact('token','user'));
     }
 
