@@ -1,0 +1,8 @@
+{
+    "name": "personal-expense-manager",
+    "private": true,
+    "scripts": {
+        "dev": "node start.mjs",
+        "stop": "node stop.mjs"
+    }
+}
