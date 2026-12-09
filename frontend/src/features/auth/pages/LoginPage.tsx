@@ -51,10 +51,11 @@ export default function LoginPage() {
                 display: 'grid',
                 placeItems: 'center',
                 bgcolor: 'grey.100',
+                backgroundImage: 'linear-gradient(135deg, #e3f2fd 0%, #f5f5f5 100%)',
                 p: 2,
             }}
         >
-            <Paper elevation={3} sx={{ width: '100%', maxWidth: 420, p: 4 }}>
+            <Paper elevation={3} sx={{ width: '100%', maxWidth: 420, p: 4, borderRadius: 3 }}>
                 <Typography variant="h5" component="h1" align="center" gutterBottom sx={{ fontWeight: 600 }}>
                     Đăng nhập
                 </Typography>
@@ -62,7 +63,7 @@ export default function LoginPage() {
                 <Stack component="form" spacing={2} noValidate onSubmit={handleSubmit(onSubmit)}>
                     <InputField control={control} name="email" label="Email" type="email" autoComplete="email" autoFocus fullWidth />
                     <PasswordField control={control} name="password" label="Mật khẩu" autoComplete="current-password" fullWidth />
-                    <Button type="submit" variant="contained" size="medium" loading={loading} fullWidth>
+                    <Button type="submit" variant="contained" size="medium" loading={loading} fullWidth sx={{ textTransform: 'none', fontWeight: 600 }}>
                         Đăng nhập
                     </Button>
                 </Stack>
