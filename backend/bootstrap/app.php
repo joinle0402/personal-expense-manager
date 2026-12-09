@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\LogSqlQueries;
 use App\Models\AccountType;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(LogSqlQueries::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
@@ -27,7 +29,9 @@ return Application::configure(basePath: dirname(__DIR__))
             throwIf($request->is('api/*'), 'Vui lòng đăng nhập để tiếp tục.', StatusCode::HTTP_UNAUTHORIZED);
         });
         $exceptions->render(function (NotFoundHttpException $exception, Request $request) {
-            if (!$request->is('api/*')) return null;
+            if (! $request->is('api/*')) {
+                return null;
+            }
 
             $previous = $exception->getPrevious();
 
