@@ -9,6 +9,7 @@ export function useMe() {
     return useQuery({
         enabled: hasToken,
         queryKey: authKeys.me,
+        staleTime: Infinity,
         queryFn: async () => {
             const user = await authApi.me();
             useAuthStore.getState().setUser(user);
