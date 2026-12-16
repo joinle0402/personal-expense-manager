@@ -15,7 +15,7 @@ import { isAxiosError } from 'axios';
 import type { ValidationError } from '@/shared/types/api.ts';
 import { notify } from '@/features/notification';
 
-export default function LoginPage() {
+export function LoginPage() {
     const { control, handleSubmit, setError, formState } = useForm<LoginFormValues>({
         resolver: zodResolver(loginSchema),
         defaultValues: { email: '', password: '' },

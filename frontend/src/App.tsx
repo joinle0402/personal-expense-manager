@@ -1,15 +1,20 @@
 import { BrowserRouter, Route, Routes, Navigate } from 'react-router';
-import LoginPage from '@/features/auth/pages/LoginPage.tsx';
-import RegisterPage from '@/features/auth/pages/RegisterPage.tsx';
+import { GuestRoute, LoginPage, ProtectedRoute, RegisterPage } from '@/features/auth';
+import { DashboardPage } from '@/features/dashboard/pages/DashboardPage.tsx';
 
 export default function App() {
     return (
         <BrowserRouter>
             <Routes>
-                <Route path="/login" element={<LoginPage />} />
-                <Route path="/register" element={<RegisterPage />} />
-                <Route path="/" element={<Navigate to="/login" replace />} />
-                <Route path="*" element={<Navigate to="/login" replace />} />
+                <Route element={<GuestRoute />}>
+                    <Route path="/login" element={<LoginPage />} />
+                    <Route path="/register" element={<RegisterPage />} />
+                </Route>
+                <Route element={<ProtectedRoute />}>
+                    <Route path="/dashboard" element={<DashboardPage />} />
+                </Route>
+                <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
         </BrowserRouter>
     );

@@ -1,4 +1,5 @@
 import axios, { type AxiosRequestConfig } from 'axios';
+import { useAuthStore } from '@/features/auth';
 
 export const axiosInstance = axios.create({
     baseURL: import.meta.env.VITE_API_URL,
@@ -9,8 +10,8 @@ export const axiosInstance = axios.create({
     },
 });
 
-axiosInstance.interceptors.request.use(config => {
-    const token = localStorage.getItem('access_token');
+axiosInstance.interceptors.request.use((config) => {
+    const token = useAuthStore.getState().token;
     if (token) {
         config.headers.set('Authorization', `Bearer ${token}`);
     }
@@ -18,7 +19,7 @@ axiosInstance.interceptors.request.use(config => {
 });
 
 axiosInstance.interceptors.response.use(
-    response => response,
+    (response) => response,
     (error: unknown) => Promise.reject(error),
 );
 

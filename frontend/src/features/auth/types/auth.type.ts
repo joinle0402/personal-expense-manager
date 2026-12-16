@@ -3,7 +3,7 @@ export interface LoginRequest {
     password: string;
 }
 
-export interface UserResponse {
+export interface User {
     id: number;
     name: string;
     email: string;
@@ -11,5 +11,5 @@ export interface UserResponse {
 
 export interface AuthResponse {
     token: string;
-    user: UserResponse;
+    user: User;
 }
