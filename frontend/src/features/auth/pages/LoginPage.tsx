@@ -11,9 +11,8 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import { useLogin } from '@/features/auth/hooks/useLogin.ts';
-import { isAxiosError } from 'axios';
-import type { ValidationError } from '@/shared/types/api.ts';
 import { notify } from '@/features/notification';
+import { handleApiError } from '@/shared/utils/api-error.ts';
 
 export function LoginPage() {
     const { control, handleSubmit, setError, formState } = useForm<LoginFormValues>({
@@ -22,26 +21,15 @@ export function LoginPage() {
     });
     const { isSubmitting } = formState;
     const loginMutation = useLogin();
-
     const onSubmit = async (formValues: LoginFormValues) => {
         try {
             await loginMutation.mutateAsync(formValues);
             notify.success('Đăng nhập thành công!');
         } catch (error: unknown) {
-            if (isAxiosError<ValidationError>(error)) {
-                if (error.response?.status === 422) {
-                    const validationErrors = error.response.data.errors;
-                    Object.entries(validationErrors).forEach(([field, messages]) => {
-                        setError(field as keyof LoginFormValues, {
-                            type: 'server',
-                            message: messages[0],
-                        });
-                    });
-                }
-                notify.error(error.response?.data.message || 'Email hoặc mật khẩu không chính xác.');
-            }
+            handleApiError(error, setError);
         }
     };
+
     const loading = loginMutation.isPending || isSubmitting;
 
     return (

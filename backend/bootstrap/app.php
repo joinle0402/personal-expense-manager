@@ -10,6 +10,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -42,5 +43,13 @@ return Application::configure(basePath: dirname(__DIR__))
             : 'Không tìm thấy trang bạn yêu cầu.';
 
             return response()->json(['message' => $message], StatusCode::HTTP_NOT_FOUND);
+        });
+        $exceptions->render(function (TooManyRequestsHttpException $exception, Request $request) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'message' => 'Quá nhiều yêu cầu, vui lòng thử lại sau ' . $exception->getHeaders()['Retry-After'] . ' giây.',
+                ], 429, $exception->getHeaders());
+            }
+            return null;
         });
     })->create();
