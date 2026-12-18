@@ -21,7 +21,7 @@ export interface CategoryFilters {
 export interface CategoryFilterParams {
     search?: string;
     type?: CategoryType;
-    active: boolean;
+    active?: boolean;
     page: number;
     limit: number;
 }

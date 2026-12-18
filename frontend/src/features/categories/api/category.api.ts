@@ -12,7 +12,7 @@ export const categoryApi = {
     async create(payload: CategoryFormValues): Promise<Category> {
         return http.post<Category>(joinpath(rootPath), payload);
     },
-    async update(id: string, payload: Partial<CategoryFormValues>) {
+    async update(id: string, payload: Partial<CategoryFormValues>): Promise<Category> {
         return http.patch<Category>(joinpath(rootPath, id), payload);
     },
     async delete(id: string): Promise<void> {
