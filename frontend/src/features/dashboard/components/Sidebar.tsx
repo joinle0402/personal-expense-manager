@@ -57,7 +57,7 @@ export function Sidebar() {
                                 <ListItemIcon sx={{ minWidth: 40 }}>
                                     <Icon />
                                 </ListItemIcon>
-                                <ListItemText primary={item.label} />
+                                {sidebarOpen && <ListItemText primary={item.label} />}
                             </ListItemButton>
                         </Link>
                     );

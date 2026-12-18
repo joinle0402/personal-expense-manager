@@ -10,16 +10,8 @@ interface Category {
     description: string;
 }
 
-// Dữ liệu mẫu, sau này thay bằng useQuery / useMutation gọi API
-const INITIAL_DATA = [
-    { id: 1, name: 'Ăn uống', description: 'Bữa ăn, cà phê, đồ uống' },
-    { id: 2, name: 'Di chuyển', description: 'Xăng xe, gửi xe, taxi' },
-    { id: 3, name: 'Nhà ở', description: 'Tiền thuê nhà, điện, nước, internet' },
-    { id: 4, name: 'Giải trí', description: 'Xem phim, game, du lịch' },
-];
-
 export function CategoriesPage() {
-    const [categories, setCategories] = useState<Category[]>(INITIAL_DATA);
+    const [categories, setCategories] = useState<Category[]>([]);
 
     const handleDelete = (category: Category) => {
         if (window.confirm(`Xóa danh mục "${category.name}"?`)) {
