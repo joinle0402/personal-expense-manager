@@ -1,0 +1,293 @@
+
+@baseUrl = http://localhost:8000/api/v1
+@token = 47|xRcV4rwRqix6v5XHpVWBew2YY3hcte1Lx0oygl26b68a33e3
+@categoryId = 1
+
+
+### ==========================================
+### GET - LIST CATEGORIES
+### ==========================================
+
+### Get all categories
+GET {{baseUrl}}/categories
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Get categories - pagination
+GET {{baseUrl}}/categories?page=1&per_page=10
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Filter by type - expense
+GET {{baseUrl}}/categories?type=expense
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Filter by type - income
+GET {{baseUrl}}/categories?type=income
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Filter active categories
+GET {{baseUrl}}/categories?active=true
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Filter inactive categories
+GET {{baseUrl}}/categories?active=false
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Search by name
+GET {{baseUrl}}/categories?search=ăn
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Combine filters
+GET {{baseUrl}}/categories?type=expense&active=true&search=ăn&page=1&per_page=10
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Sort by name ascending
+GET {{baseUrl}}/categories?sort_by=name&sort_direction=asc
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Sort by created_at descending
+GET {{baseUrl}}/categories?sort_by=created_at&sort_direction=desc
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Invalid query parameters
+GET {{baseUrl}}/categories?type=invalid&per_page=200&sort_by=password
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### ==========================================
+### GET - CATEGORY DETAIL
+### ==========================================
+
+### Get category detail
+GET {{baseUrl}}/categories/{{categoryId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Get category - not found
+GET {{baseUrl}}/categories/999999
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### ==========================================
+### POST - CREATE CATEGORY
+### ==========================================
+
+### Create expense category
+POST {{baseUrl}}/categories
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Ăn uống",
+    "type": "expense",
+    "active": true
+}
+
+### Create income category
+POST {{baseUrl}}/categories
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Lương",
+    "type": "income",
+    "active": true
+}
+
+### Create category - active defaults to true
+POST {{baseUrl}}/categories
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Di chuyển",
+    "type": "expense"
+}
+
+### Create duplicate category - expect 422
+POST {{baseUrl}}/categories
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Ăn uống",
+    "type": "expense"
+}
+
+### Same name but different type - expect 201
+POST {{baseUrl}}/categories
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Đầu tư",
+    "type": "income"
+}
+
+### Create category - missing name
+POST {{baseUrl}}/categories
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "type": "expense"
+}
+
+### Create category - invalid type
+POST {{baseUrl}}/categories
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Test",
+    "type": "invalid"
+}
+
+### Create category - invalid active
+POST {{baseUrl}}/categories
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Test active",
+    "type": "expense",
+    "active": "invalid"
+}
+
+### ==========================================
+### PUT - UPDATE CATEGORY
+### ==========================================
+
+### Update all fields
+PUT {{baseUrl}}/categories/{{categoryId}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Ăn uống và giải trí",
+    "type": "expense",
+    "active": true
+}
+
+### ==========================================
+### PATCH - PARTIAL UPDATE
+### ==========================================
+
+### Update name only
+PATCH {{baseUrl}}/categories/{{categoryId}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Chi phí ăn uống"
+}
+
+### Update type only
+PATCH {{baseUrl}}/categories/{{categoryId}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "type": "income"
+}
+
+### Deactivate category
+PATCH {{baseUrl}}/categories/{{categoryId}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "active": false
+}
+
+### Activate category
+PATCH {{baseUrl}}/categories/{{categoryId}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "active": true
+}
+
+### Update with empty body - expect 200, no changes
+PATCH {{baseUrl}}/categories/{{categoryId}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{}
+
+### Update with duplicate name - expect 422
+PATCH {{baseUrl}}/categories/{{categoryId}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Lương",
+    "type": "income"
+}
+
+### Update category - not found
+PATCH {{baseUrl}}/categories/999999
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Test"
+}
+
+### ==========================================
+### DELETE - DELETE CATEGORY
+### ==========================================
+
+### Delete category
+DELETE {{baseUrl}}/categories/{{categoryId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Delete category - not found
+DELETE {{baseUrl}}/categories/999999
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### ==========================================
+### AUTHORIZATION TEST
+### ==========================================
+
+### Request without token - expect 401
+GET {{baseUrl}}/categories
+Accept: application/json
+
+### Create without token - expect 401
+POST {{baseUrl}}/categories
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Unauthorized",
+    "type": "expense"
+}

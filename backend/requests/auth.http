@@ -22,8 +22,8 @@ Accept: application/json
 Content-Type: application/json
 
 {
-    "email": "john@example.com",
-    "password": "Password@123"
+    "email": "johnsmith2001it@gmail.com",
+    "password": "1106"
 }
 
 ###
