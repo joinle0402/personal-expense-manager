@@ -18,7 +18,7 @@ class CategoryController extends Controller
             ->when($request->filled('search'), fn($query) => $query->where('name', 'like', '%' . $request->input('search') . '%'))
             ->when($request->filled('type'), fn($query) => $query->where('type', $request->input('type')))
             ->when($request->filled('active'), fn($query) => $query->where('active', $request->boolean('active')))
-            ->paginate($request->integer('limit', 20));
+            ->paginate($request->integer('limit', 5));
         return CategoryResource::collection($models);
     }
 

@@ -8,7 +8,7 @@ const DEFAULT_FILTERS: CategoryFilters = {
     type: 'all',
     active: 'all',
     page: 0,
-    limit: 20,
+    limit: 10,
 };
 
 export interface CategoryStoreState {

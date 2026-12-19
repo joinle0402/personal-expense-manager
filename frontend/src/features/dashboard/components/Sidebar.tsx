@@ -13,7 +13,6 @@ import { Link, useLocation } from 'react-router';
 export function Sidebar() {
     const { pathname } = useLocation();
     const sidebarOpen = useLayoutStore((state: LayoutState) => state.sidebarOpen);
-    console.log(pathname);
 
     return (
         <Box

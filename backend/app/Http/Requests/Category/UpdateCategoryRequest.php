@@ -19,8 +19,8 @@ class UpdateCategoryRequest extends FormRequest
         $type = $this->input('type');
         $categoryTypes = implode(',', CategoryType::values());
         return [
-            'name' => "required|string|max:255|unique:categories,name,{$category->id},id,user_id,$userId,type,$type",
-            'type' => "required|in:$categoryTypes",
+            'name' => "sometimes|string|max:255|unique:categories,name,{$category->id},id,user_id,$userId,type,$type",
+            'type' => "sometimes|in:$categoryTypes",
             'active' => "sometimes|boolean",
         ];
     }

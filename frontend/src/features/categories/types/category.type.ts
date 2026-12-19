@@ -1,3 +1,5 @@
+import type { PaginationResponse } from '@/shared/types/api.ts';
+
 export type CategoryType = 'expense' | 'income';
 
 export interface Category {
@@ -26,7 +28,4 @@ export interface CategoryFilterParams {
     limit: number;
 }
 
-export interface CategoryListResponse {
-    items: Category[];
-    total: number;
-}
+export type CategoryListResponse = PaginationResponse<Category>;
