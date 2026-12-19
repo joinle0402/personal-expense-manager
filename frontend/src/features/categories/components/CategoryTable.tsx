@@ -1,14 +1,20 @@
-import { IconButton, Paper, Switch, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import Paper from '@mui/material/Paper';
+import TableContainer from '@mui/material/TableContainer';
+import Table from '@mui/material/Table';
+import TableHead from '@mui/material/TableHead';
+import TableRow from '@mui/material/TableRow';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import IconButton from '@mui/material/IconButton';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import type { Category } from '@/features/categories/types/category.type.ts';
 import { useCategories } from '@/features/categories/hooks/useCategories.ts';
 import { CategoryTypeChip } from '@/features/categories/components/CategoryTypeChip.tsx';
-import { useUpdateCategory } from '@/features/categories/hooks/useUpdateCategory.ts';
+import { CategoryActiveSwitch } from '@/features/categories/components/CategoryActiveSwitch.tsx';
 
 export function CategoryTable() {
     const { data: pagination } = useCategories();
-    const { mutate: update, isPending: isUpdating } = useUpdateCategory();
     const items: Category[] = pagination?.data || [];
 
     const handleDelete = (category: Category) => {
@@ -36,10 +42,7 @@ export function CategoryTable() {
                                 <CategoryTypeChip type={item.type} />
                             </TableCell>
                             <TableCell>
-                                <Switch size="small" checked={item.active} disabled={isUpdating} onChange={(_, checked) => update({ id: item.id, payload: { active: checked } })} />
-                                <Typography component="span" variant="caption" color={item.active ? 'text.primary' : 'text.secondary'}>
-                                    {item.active ? 'Đang hoạt động' : 'Ngừng hoạt động'}
-                                </Typography>
+                                <CategoryActiveSwitch category={item} />
                             </TableCell>
                             <TableCell align="right">
                                 <IconButton color="info">
