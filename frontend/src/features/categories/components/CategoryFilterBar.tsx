@@ -52,7 +52,6 @@ export function CategoryFilterBar() {
     };
 
     const handleButtonClearFilterClicked = () => {
-        console.log('handleButtonClearFilterClicked');
         resetFilters();
         setSearchInput('');
     };
