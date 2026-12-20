@@ -3,6 +3,7 @@ import AddIcon from '@mui/icons-material/Add';
 import Stack from '@mui/material/Stack';
 import { CategoryTable } from '@/features/categories/components/CategoryTable.tsx';
 import { DeleteCategoryDialog } from '@/features/categories/components/DeleteCategoryDialog.tsx';
+import { CategoryFilterBar } from '@/features/categories/components/CategoryFilterBar.tsx';
 
 export function CategoriesPage() {
     return (
@@ -15,6 +16,8 @@ export function CategoriesPage() {
                     Thêm danh mục
                 </Button>
             </Box>
+
+            <CategoryFilterBar />
 
             <CategoryTable />
 
