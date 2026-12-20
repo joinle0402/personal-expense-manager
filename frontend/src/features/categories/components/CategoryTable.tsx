@@ -12,16 +12,12 @@ import type { Category } from '@/features/categories/types/category.type.ts';
 import { useCategories } from '@/features/categories/hooks/useCategories.ts';
 import { CategoryTypeChip } from '@/features/categories/components/CategoryTypeChip.tsx';
 import { CategoryActiveSwitch } from '@/features/categories/components/CategoryActiveSwitch.tsx';
+import { type CategoryStoreState, useCategoryStore } from '@/features/categories/stores/useCategoryStore.ts';
 
 export function CategoryTable() {
+    const openDelete = useCategoryStore((state: CategoryStoreState) => state.openDelete);
     const { data: pagination } = useCategories();
     const items: Category[] = pagination?.data || [];
-
-    const handleDelete = (category: Category) => {
-        if (window.confirm(`Xóa danh mục "${category.name}"?`)) {
-            // setCategories((prev) => prev.filter((c) => c.id !== category.id));
-        }
-    };
 
     return (
         <TableContainer component={Paper}>
@@ -48,7 +44,7 @@ export function CategoryTable() {
                                 <IconButton color="info">
                                     <EditIcon />
                                 </IconButton>
-                                <IconButton color="error" onClick={() => handleDelete(item)}>
+                                <IconButton color="error" onClick={() => openDelete(item)}>
                                     <DeleteIcon />
                                 </IconButton>
                             </TableCell>
