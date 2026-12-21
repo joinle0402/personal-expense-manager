@@ -1,6 +1,5 @@
 import { type CategoryStoreState, useCategoryStore } from '@/features/categories/stores/useCategoryStore.ts';
-import { useState, useEffect, type ChangeEvent } from 'react';
-import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue.ts';
+import { type ChangeEvent } from 'react';
 import { hasActiveCategoryFilters } from '@/features/categories/utils/category.util.ts';
 import type { CategoryActiveFilter, CategoryTypeFilter } from '@/features/categories/types/category.type.ts';
 import Paper from '@mui/material/Paper';
@@ -13,8 +12,8 @@ import Button from '@mui/material/Button';
 import InputAdornment from '@mui/material/InputAdornment';
 import FilterListOffIcon from '@mui/icons-material/FilterListOff';
 import SearchIcon from '@mui/icons-material/Search';
-
-const SEARCH_DEBOUNCE_MS = 400;
+import { useCategorySearchPending } from '@/features/categories/hooks/useCategorySearchPending.ts';
+import CircularProgress from '@mui/material/CircularProgress';
 
 const TYPE_OPTIONS: { value: CategoryTypeFilter; label: string }[] = [
     { value: 'all', label: 'Tất cả' },
@@ -32,13 +31,11 @@ export function CategoryFilterBar() {
     const filters = useCategoryStore((state: CategoryStoreState) => state.filters);
     const setFilters = useCategoryStore((state: CategoryStoreState) => state.setFilters);
     const resetFilters = useCategoryStore((state: CategoryStoreState) => state.resetFilters);
+    const isSearching = useCategorySearchPending();
 
-    const [searchInput, setSearchInput] = useState(filters.search);
-    const debouncedSearch = useDebouncedValue(searchInput, SEARCH_DEBOUNCE_MS);
-
-    useEffect(() => {
-        setFilters({ search: debouncedSearch?.trim() });
-    }, [debouncedSearch, setFilters]);
+    const handleInputSearchChanged = (event: ChangeEvent<HTMLInputElement>) => {
+        setFilters({ search: event.target.value });
+    };
 
     const handleToggleButtonGroupChanged = (_event: any, value: CategoryTypeFilter) => {
         if (!value) return;
@@ -51,11 +48,6 @@ export function CategoryFilterBar() {
         }
     };
 
-    const handleButtonClearFilterClicked = () => {
-        resetFilters();
-        setSearchInput('');
-    };
-
     const isFiltered = hasActiveCategoryFilters(filters);
 
     return (
@@ -63,8 +55,8 @@ export function CategoryFilterBar() {
             <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ alignItems: { md: 'center' } }}>
                 <TextField
                     size="small"
-                    value={searchInput}
-                    onChange={(event: ChangeEvent<HTMLInputElement>) => setSearchInput(event.target.value)}
+                    value={filters.search || ''}
+                    onChange={handleInputSearchChanged}
                     placeholder="Tìm theo tên danh mục"
                     sx={{ flex: { md: 1 }, minWidth: { md: 260 } }}
                     slotProps={{
@@ -74,6 +66,11 @@ export function CategoryFilterBar() {
                                     <SearchIcon fontSize="small" />
                                 </InputAdornment>
                             ),
+                            endAdornment: isSearching ? (
+                                <InputAdornment position="end">
+                                    <CircularProgress size={16} />
+                                </InputAdornment>
+                            ) : undefined,
                         },
                         htmlInput: { 'aria-label': 'Tìm kiếm danh mục' },
                     }}
@@ -95,7 +92,7 @@ export function CategoryFilterBar() {
                     ))}
                 </TextField>
 
-                <Button variant="text" startIcon={<FilterListOffIcon />} onClick={handleButtonClearFilterClicked} disabled={!isFiltered} sx={{ textTransform: 'none', whiteSpace: 'nowrap' }}>
+                <Button variant="text" startIcon={<FilterListOffIcon />} onClick={resetFilters} disabled={!isFiltered} sx={{ textTransform: 'none', whiteSpace: 'nowrap' }}>
                     Xóa bộ lọc
                 </Button>
             </Stack>
