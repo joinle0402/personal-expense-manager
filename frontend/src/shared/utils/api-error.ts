@@ -17,6 +17,7 @@ export function handleApiError<T extends FieldValues>(error: unknown, setError?:
                 message: messages[0],
             });
         });
+        return;
     }
 
     notify.error(data?.message || 'Đã xảy ra lỗi. Vui lòng thử lại.');

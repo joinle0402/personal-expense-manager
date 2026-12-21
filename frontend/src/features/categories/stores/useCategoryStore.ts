@@ -9,8 +9,19 @@ const DEFAULT_FILTERS: CategoryFilters = {
     limit: 10,
 };
 
+export type CategoryDialogMode = 'create' | 'edit' | 'view';
+
+export interface CategoryDialog {
+    mode: CategoryDialogMode;
+    target?: Category | null;
+}
+
 export interface CategoryStoreState {
     filters: CategoryFilters;
+
+    dialog: CategoryDialog | null;
+    openDialog: (mode: CategoryDialogMode, target?: Category | null) => void;
+    hideDialog: () => void;
 
     isDeleteOpen: boolean;
     deleteTarget: Category | null;
@@ -25,6 +36,9 @@ export interface CategoryStoreState {
 
 export const useCategoryStore = create<CategoryStoreState>((set) => ({
     filters: DEFAULT_FILTERS,
+    dialog: null,
+    openDialog: (mode: CategoryDialogMode, target?: Category | null) => set({ dialog: { mode, target } }),
+    hideDialog: () => set({ dialog: null }),
     isDeleteOpen: false,
     deleteTarget: null,
     openDelete: (category: Category) => set({ deleteTarget: category, isDeleteOpen: true }),
