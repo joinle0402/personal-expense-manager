@@ -1,27 +1,21 @@
 import { type Control, type FieldValues, type Path, useController } from 'react-hook-form';
-import FormControlLabel, { type FormControlLabelProps } from '@mui/material/FormControlLabel';
 import Switch from '@mui/material/Switch';
-import { Fragment } from 'react';
-import FormHelperText from '@mui/material/FormHelperText';
+import { useId } from 'react';
+import { FormField } from '@/shared/components/form/FormField.tsx';
 
-export type SwitchFieldProps<T extends FieldValues> = Omit<FormControlLabelProps, 'name' | 'control' | 'checked' | 'onChange' | 'label'> & {
+export interface SwitchFieldProps<T extends FieldValues> {
     name: Path<T>;
     control: Control<T>;
     label: string;
-    disabled: boolean;
-};
+    disabled?: boolean;
+}
 
-export default function SwitchField<T extends FieldValues>({ control, name, label, disabled, ...props }: SwitchFieldProps<T>) {
+export default function SwitchField<T extends FieldValues>({ control, name, label, disabled }: SwitchFieldProps<T>) {
+    const id = useId();
     const { field, fieldState } = useController({ control, name });
     return (
-        <Fragment>
-            <FormControlLabel
-                {...props}
-                aria-orientation={'vertical'}
-                label={label}
-                control={<Switch name={field.name} checked={!!field.value} onChange={(_, checked) => field.onChange(checked)} onBlur={field.onBlur} />}
-            />
-            {fieldState.error && <FormHelperText error>{fieldState.error.message}</FormHelperText>}
-        </Fragment>
+        <FormField label={label} htmlFor={id} error={fieldState.error?.message}>
+            <Switch id={id} name={field.name} checked={!!field.value} onChange={(_, checked) => field.onChange(checked)} onBlur={field.onBlur} disabled={disabled} sx={{ ml: -1 }} />
+        </FormField>
     );
 }

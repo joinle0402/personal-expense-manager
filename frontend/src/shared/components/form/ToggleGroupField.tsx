@@ -1,13 +1,14 @@
-import { FormControl, FormHelperText, FormLabel, ToggleButton, ToggleButtonGroup, type ToggleButtonGroupProps } from '@mui/material';
+import { ToggleButton, ToggleButtonGroup, type ToggleButtonGroupProps } from '@mui/material';
 import type { MouseEvent } from 'react';
-import { useController, type Control, type FieldValues, type Path } from 'react-hook-form';
+import { type Control, type FieldValues, type Path, useController } from 'react-hook-form';
 import type { SelectOption } from '@/shared/components/form/SelectField.tsx';
+import { FormField } from '@/shared/components/form/FormField.tsx';
 
 export type ToggleGroupFieldProps<T extends FieldValues, V extends string = string> = Omit<ToggleButtonGroupProps, 'name' | 'value' | 'onChange' | 'exclusive' | 'children'> & {
     name: Path<T>;
     control: Control<T>;
     options: readonly SelectOption<V>[];
-    label?: string;
+    label: string;
     disabled?: boolean;
 };
 
@@ -20,8 +21,7 @@ export default function ToggleGroupField<T extends FieldValues, V extends string
     };
 
     return (
-        <FormControl error={!!fieldState.error} disabled={disabled} fullWidth>
-            {label && <FormLabel sx={{ mb: 1 }}>{label}</FormLabel>}
+        <FormField label={label} error={fieldState.error?.message}>
             <ToggleButtonGroup
                 {...props}
                 size={props.size || 'small'}
@@ -38,7 +38,6 @@ export default function ToggleGroupField<T extends FieldValues, V extends string
                     </ToggleButton>
                 ))}
             </ToggleButtonGroup>
-            {fieldState.error && <FormHelperText>{fieldState.error.message}</FormHelperText>}
-        </FormControl>
+        </FormField>
     );
 }
