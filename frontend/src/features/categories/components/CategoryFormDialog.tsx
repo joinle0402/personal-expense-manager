@@ -4,11 +4,8 @@ import DialogTitle from '@mui/material/DialogTitle';
 import { useForm } from 'react-hook-form';
 import { type CategoryFormValues, categorySchema } from '@/features/categories/schemas/category.schema.ts';
 import { zodResolver } from '@hookform/resolvers/zod';
-import DialogContent from '@mui/material/DialogContent';
-import DialogActions from '@mui/material/DialogActions';
-import Button from '@mui/material/Button';
-import InputField from '@/shared/components/form/InputField.tsx';
 import { handleApiError } from '@/shared/utils/api-error.ts';
+import InputField from '@/shared/components/form/InputField.tsx';
 import { type SelectOption } from '@/shared/components/form/SelectField';
 import SwitchField from '@/shared/components/form/SwitchField.tsx';
 import ToggleGroupField from '@/shared/components/form/ToggleGroupField.tsx';
@@ -16,6 +13,13 @@ import { useCreateCategory } from '@/features/categories/hooks/useCreateCategory
 import { useUpdateCategory } from '@/features/categories/hooks/useUpdateCategory.ts';
 import { notify } from '@/features/notification';
 import { useEffect } from 'react';
+import DialogContent from '@mui/material/DialogContent';
+import DialogActions from '@mui/material/DialogActions';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import { isAxiosError } from 'axios';
+import { useQueryClient } from '@tanstack/react-query';
+import { categoryKeys } from '@/features/categories/hooks/category.key.ts';
 
 const TYPE_OPTIONS: readonly SelectOption[] = [
     { value: 'expense', label: 'Chi tiêu' },
@@ -28,23 +32,25 @@ const toFormValues = (dialog?: CategoryStoreState['dialog']): CategoryFormValues
 };
 
 export function CategoryFormDialog() {
+    const queryClient = useQueryClient();
     const dialog = useCategoryStore((state: CategoryStoreState) => state.dialog);
     const hideDialog = useCategoryStore((state: CategoryStoreState) => state.hideDialog);
+    const { mutateAsync: create, isPending: isCreating } = useCreateCategory();
+    const { mutateAsync: update, isPending: isUpdating } = useUpdateCategory();
 
     const mode = dialog?.mode;
     const target = dialog?.target;
     const isCreate = mode === 'create';
     const isEdit = mode === 'edit';
     const isView = mode === 'view';
-
-    const { mutateAsync: create, isPending: isCreating } = useCreateCategory();
-    const { mutateAsync: update, isPending: isUpdating } = useUpdateCategory();
     const isPending = isCreating || isUpdating;
+    const isReadonly = isView || isPending;
 
-    const { control, handleSubmit, setError, reset } = useForm<CategoryFormValues>({
+    const { control, handleSubmit, setError, reset, formState } = useForm<CategoryFormValues>({
         resolver: zodResolver(categorySchema),
         defaultValues: toFormValues(dialog),
     });
+    const { isDirty } = formState;
 
     useEffect(() => {
         if (!dialog) return;
@@ -58,7 +64,7 @@ export function CategoryFormDialog() {
 
     const onSubmit = async (formValues: CategoryFormValues) => {
         try {
-            if (isEdit && target) {
+            if (isEdit && target && isDirty) {
                 await update({ id: target.id, payload: formValues });
                 notify.success(`Đã cập nhật danh mục "${formValues.name}"`);
             } else if (isCreate) {
@@ -67,6 +73,13 @@ export function CategoryFormDialog() {
             }
             hideDialog();
         } catch (error) {
+            if (isEdit && isAxiosError(error) && error.response?.status === 404) {
+                notify.info('Danh mục này không còn tồn tại, danh sách sẽ được làm mới');
+                await queryClient.invalidateQueries({ queryKey: categoryKeys.all });
+                hideDialog();
+                return;
+            }
+
             handleApiError(error, setError);
         }
     };
@@ -74,22 +87,26 @@ export function CategoryFormDialog() {
     if (!dialog) return null;
 
     return (
-        <Dialog open onClose={hideDialog} maxWidth="xs" component="form" onSubmit={handleSubmit(onSubmit)} fullWidth>
-            <DialogTitle>{isCreate ? 'Thêm mới danh mục' : isEdit ? 'Cập nhật danh mục' : 'Xem chi tiết danh mục'}</DialogTitle>
-            <DialogContent sx={{ pt: 2, overflow: 'visible', display: 'flex', flexDirection: 'column', gap: 2 }}>
-                <InputField control={control} name="name" label="Tên danh mục" autoFocus={!isView} disabled={isView} fullWidth />
-                <ToggleGroupField control={control} name="type" label="Loại thu chi" options={TYPE_OPTIONS} disabled={isView} fullWidth />{' '}
-                <SwitchField control={control} name="active" label="Trạng thái hoạt động" disabled={isView} />
-            </DialogContent>
-            <DialogActions>
-                <Button onClick={handleClose} disabled={isPending}>
-                    Huỷ
-                </Button>
+        <Dialog open onClose={handleClose} maxWidth="xs" fullWidth>
+            <Box component="form" noValidate onSubmit={handleSubmit(onSubmit)} sx={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+                <DialogTitle>{isCreate ? 'Thêm mới danh mục' : isEdit ? 'Cập nhật danh mục' : 'Xem chi tiết danh mục'}</DialogTitle>
+                <DialogContent sx={{ pt: 2, overflow: 'visible', display: 'flex', flexDirection: 'column', gap: 2 }}>
+                    <InputField control={control} name="name" label="Tên danh mục" autoFocus={!isView} disabled={isReadonly} fullWidth />
+                    <ToggleGroupField control={control} name="type" label="Loại thu chi" options={TYPE_OPTIONS} disabled={isReadonly} fullWidth />{' '}
+                    <SwitchField control={control} name="active" label="Trạng thái hoạt động" disabled={isReadonly} />
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={handleClose} disabled={isPending}>
+                        {isView ? 'Đóng' : 'Huỷ'}
+                    </Button>
 
-                <Button type="submit" variant="contained" loading={isPending}>
-                    {isCreate ? 'Thêm mới' : 'Cập nhật'}
-                </Button>
-            </DialogActions>
+                    {!isView && (
+                        <Button type="submit" variant="contained" loading={isPending}>
+                            {isCreate ? 'Thêm mới' : 'Cập nhật'}
+                        </Button>
+                    )}
+                </DialogActions>
+            </Box>
         </Dialog>
     );
 }

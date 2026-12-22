@@ -22,6 +22,7 @@ import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
 import SearchOffOutlinedIcon from '@mui/icons-material/SearchOffOutlined';
 
 export function CategoryTable() {
+    const openDialog = useCategoryStore((state: CategoryStoreState) => state.openDialog);
     const openDelete = useCategoryStore((state: CategoryStoreState) => state.openDelete);
     const setPage = useCategoryStore((state: CategoryStoreState) => state.setPage);
     const setLimit = useCategoryStore((state: CategoryStoreState) => state.setLimit);
@@ -79,7 +80,7 @@ export function CategoryTable() {
                                         <CategoryActiveSwitch category={item} />
                                     </TableCell>
                                     <TableCell align="right">
-                                        <IconButton color="info">
+                                        <IconButton color="info" onClick={() => openDialog('edit', item)}>
                                             <EditIcon />
                                         </IconButton>
                                         <IconButton color="error" onClick={() => openDelete(item)}>
