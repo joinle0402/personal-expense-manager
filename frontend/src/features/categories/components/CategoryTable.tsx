@@ -20,6 +20,9 @@ import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
 import SearchOffOutlinedIcon from '@mui/icons-material/SearchOffOutlined';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { CategoryAvatar } from '@/features/categories/components/CategoryAvatar.tsx';
 
 export function CategoryTable() {
     const openDialog = useCategoryStore((state: CategoryStoreState) => state.openDialog);
@@ -72,7 +75,14 @@ export function CategoryTable() {
                         {!isPending &&
                             items.map((item: Category) => (
                                 <TableRow key={item.id} hover>
-                                    <TableCell>{item.name}</TableCell>
+                                    <TableCell>
+                                        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+                                            <CategoryAvatar name={item.name} color={item.color} size={28} />
+                                            <Typography variant="body2" sx={{ fontWeight: 500 }}>
+                                                {item.name}
+                                            </Typography>
+                                        </Stack>
+                                    </TableCell>
                                     <TableCell>
                                         <CategoryTypeChip type={item.type} />
                                     </TableCell>

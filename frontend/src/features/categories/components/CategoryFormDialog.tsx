@@ -20,6 +20,8 @@ import Button from '@mui/material/Button';
 import { isAxiosError } from 'axios';
 import { useQueryClient } from '@tanstack/react-query';
 import { categoryKeys } from '@/features/categories/hooks/category.key.ts';
+import { CategoryColorField } from '@/features/categories/components/CategoryColorField.tsx';
+import { DEFAULT_CATEGORY_COLOR } from '@/features/categories/constants/category-colors.ts';
 
 const TYPE_OPTIONS: readonly SelectOption[] = [
     { value: 'expense', label: 'Chi tiêu' },
@@ -27,8 +29,8 @@ const TYPE_OPTIONS: readonly SelectOption[] = [
 ];
 
 const toFormValues = (dialog?: CategoryStoreState['dialog']): CategoryFormValues => {
-    if (!dialog || dialog.mode === 'create' || !dialog.target) return { name: '', type: 'expense', active: true };
-    return { name: dialog.target.name, type: dialog.target.type, active: dialog.target.active };
+    if (!dialog || dialog.mode === 'create' || !dialog.target) return { name: '', type: 'expense', color: DEFAULT_CATEGORY_COLOR, active: true };
+    return { name: dialog.target.name, type: dialog.target.type, color: dialog.target.color, active: dialog.target.active };
 };
 
 export function CategoryFormDialog() {
@@ -44,7 +46,7 @@ export function CategoryFormDialog() {
     const isEdit = mode === 'edit';
     const isView = mode === 'view';
     const isPending = isCreating || isUpdating;
-    const isReadonly = isView || isPending;
+    const isDisabled = isView || isPending;
 
     const { control, handleSubmit, setError, reset, formState } = useForm<CategoryFormValues>({
         resolver: zodResolver(categorySchema),
@@ -91,9 +93,10 @@ export function CategoryFormDialog() {
             <Box component="form" noValidate onSubmit={handleSubmit(onSubmit)} sx={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
                 <DialogTitle>{isCreate ? 'Thêm mới danh mục' : isEdit ? 'Cập nhật danh mục' : 'Xem chi tiết danh mục'}</DialogTitle>
                 <DialogContent sx={{ pt: 2, overflow: 'visible', display: 'flex', flexDirection: 'column', gap: 2 }}>
-                    <InputField control={control} name="name" label="Tên danh mục" autoFocus={!isView} disabled={isReadonly} fullWidth />
-                    <ToggleGroupField control={control} name="type" label="Loại thu chi" options={TYPE_OPTIONS} disabled={isReadonly} fullWidth />{' '}
-                    <SwitchField control={control} name="active" label="Trạng thái hoạt động" disabled={isReadonly} />
+                    <InputField control={control} name="name" label="Tên danh mục" autoFocus={!isView} disabled={isDisabled} fullWidth />
+                    <ToggleGroupField control={control} name="type" label="Loại thu chi" options={TYPE_OPTIONS} disabled={isDisabled} fullWidth />{' '}
+                    <CategoryColorField control={control} disabled={isDisabled} />
+                    <SwitchField control={control} name="active" label="Trạng thái hoạt động" disabled={isDisabled} />
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={handleClose} disabled={isPending}>

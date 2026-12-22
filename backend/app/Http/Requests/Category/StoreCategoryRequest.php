@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests\Category;
 
+use App\Enums\CategoryColor;
 use App\Enums\CategoryType;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreCategoryRequest extends FormRequest
 {
@@ -21,6 +23,7 @@ class StoreCategoryRequest extends FormRequest
             'name' => "required|string|max:255|unique:categories,name,NULL,id,user_id,$userId,type,$type",
             'type' => "required|in:$categoryTypes",
             'active' => "sometimes|boolean",
+            'color' => ['sometimes', Rule::in(array_column(CategoryColor::cases(), 'value'))],
         ];
     }
 }
