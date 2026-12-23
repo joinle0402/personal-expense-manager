@@ -10,7 +10,7 @@ interface CategoryTypeChipProps {
 
 export function CategoryTypeChip({ type }: CategoryTypeChipProps) {
     const isExpense = type === 'expense';
-    const color = isExpense ? 'success' : 'error';
+    const color = isExpense ? 'error' : 'success';
     return (
         <Chip
             size="small"

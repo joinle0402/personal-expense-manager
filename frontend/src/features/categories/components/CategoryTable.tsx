@@ -41,10 +41,21 @@ export function CategoryTable() {
     }
 
     return (
-        <Paper variant="outlined">
-            <TableContainer component={Paper}>
+        <Paper variant="outlined" sx={{ flex: 1, minHeight: 0 }}>
+            <TableContainer sx={{ flex: 1, minHeight: 0, position: 'relative' }}>
                 <Table size="small">
-                    <TableHead>
+                    <TableHead
+                        sx={{
+                            '& .MuiTableCell-head': {
+                                position: 'sticky',
+                                top: 0,
+                                zIndex: 1,
+                                bgcolor: 'grey.50',
+                                fontWeight: 600,
+                                color: 'text.secondary',
+                            },
+                        }}
+                    >
                         <TableRow>
                             <TableCell>Tên danh mục</TableCell>
                             <TableCell>Loại thu chi</TableCell>

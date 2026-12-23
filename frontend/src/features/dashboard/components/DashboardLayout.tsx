@@ -10,7 +10,7 @@ export function DashboardLayout() {
             <Sidebar />
             <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                 <Header />
-                <Box component="main" sx={{ px: 3, py: 1 }}>
+                <Box component="main" sx={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', px: 3, py: 1, overflow: 'hidden' }}>
                     <Outlet />
                 </Box>
             </Box>

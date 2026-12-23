@@ -10,7 +10,7 @@ import { type CategoryStoreState, useCategoryStore } from '@/features/categories
 export function CategoryPage() {
     const openDialog = useCategoryStore((state: CategoryStoreState) => state.openDialog);
     return (
-        <Stack spacing={2}>
+        <Stack spacing={2} sx={{ height: 'calc(100vh - 64px - 48px)', minHeight: 0 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
                 <Typography variant="h5" sx={{ flexGrow: 1 }}>
                     Danh mục thu chi
@@ -20,9 +20,13 @@ export function CategoryPage() {
                 </Button>
             </Box>
 
-            <CategoryFilterBar />
+            <Box sx={{ flexShrink: 0 }}>
+                <CategoryFilterBar />
+            </Box>
 
-            <CategoryTable />
+            <Box sx={{ flex: 1, minHeight: 0, display: 'flex' }}>
+                <CategoryTable />
+            </Box>
 
             <CategoryFormDialog />
             <DeleteCategoryDialog />
