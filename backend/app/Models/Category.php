@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Category extends Model
 {
-    protected $fillable = ['user_id', 'name', 'type', 'color', 'active'];
+    protected $fillable = ['user_id', 'name', 'type', 'icon', 'color', 'active'];
 
     protected function casts(): array
     {

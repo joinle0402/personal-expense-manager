@@ -1,5 +1,6 @@
 import type { PaginationResponse } from '@/shared/types/api.ts';
 import type { CategoryColor } from '@/features/categories/constants/category-colors.ts';
+import type { CategoryIconName } from '@/features/categories/constants/category-icons.ts';
 
 export type CategoryType = 'expense' | 'income';
 
@@ -7,6 +8,7 @@ export interface Category {
     id: string;
     name: string;
     type: CategoryType;
+    icon: CategoryIconName;
     color: CategoryColor;
     active: boolean;
 }

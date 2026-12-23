@@ -22,6 +22,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { categoryKeys } from '@/features/categories/hooks/category.key.ts';
 import { CategoryColorField } from '@/features/categories/components/CategoryColorField.tsx';
 import { DEFAULT_CATEGORY_COLOR } from '@/features/categories/constants/category-colors.ts';
+import { CategoryIconField } from '@/features/categories/components/CategoryIconField.tsx';
+import { DEFAULT_CATEGORY_ICON, resolveCategoryIcon } from '@/features/categories/constants/category-icons.ts';
 
 const TYPE_OPTIONS: readonly SelectOption[] = [
     { value: 'expense', label: 'Chi tiêu' },
@@ -29,8 +31,8 @@ const TYPE_OPTIONS: readonly SelectOption[] = [
 ];
 
 const toFormValues = (dialog?: CategoryStoreState['dialog']): CategoryFormValues => {
-    if (!dialog || dialog.mode === 'create' || !dialog.target) return { name: '', type: 'expense', color: DEFAULT_CATEGORY_COLOR, active: true };
-    return { name: dialog.target.name, type: dialog.target.type, color: dialog.target.color, active: dialog.target.active };
+    if (!dialog || dialog.mode === 'create' || !dialog.target) return { name: '', type: 'expense', color: DEFAULT_CATEGORY_COLOR, icon: DEFAULT_CATEGORY_ICON, active: true };
+    return { name: dialog.target.name, type: dialog.target.type, color: dialog.target.color, icon: resolveCategoryIcon(dialog.target.icon), active: dialog.target.active };
 };
 
 export function CategoryFormDialog() {
@@ -96,6 +98,7 @@ export function CategoryFormDialog() {
                     <InputField control={control} name="name" label="Tên danh mục" autoFocus={!isView} disabled={isDisabled} fullWidth />
                     <ToggleGroupField control={control} name="type" label="Loại thu chi" options={TYPE_OPTIONS} disabled={isDisabled} fullWidth />{' '}
                     <CategoryColorField control={control} disabled={isDisabled} />
+                    <CategoryIconField control={control} disabled={isDisabled} />
                     <SwitchField control={control} name="active" label="Trạng thái hoạt động" disabled={isDisabled} />
                 </DialogContent>
                 <DialogActions>

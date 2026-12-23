@@ -13,6 +13,7 @@ class CategoryResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'type' => $this->type,
+            'icon' => $this->icon,
             'color' => $this->color,
             'active' => $this->active,
             'createdAt' => $this->created_at?->toISOString(),

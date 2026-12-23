@@ -23,6 +23,7 @@ class UpdateCategoryRequest extends FormRequest
         return [
             'name' => "sometimes|string|max:255|unique:categories,name,{$category->id},id,user_id,$userId,type,$type",
             'type' => "sometimes|in:$categoryTypes",
+            'icon' => "sometimes|string|max:50|regex:/^[a-z0-9]+(-[a-z0-9]+)*$/",
             'active' => "sometimes|boolean",
             'color' => ['sometimes', Rule::in(array_column(CategoryColor::cases(), 'value'))],
         ];

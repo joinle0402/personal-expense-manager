@@ -22,8 +22,9 @@ class StoreCategoryRequest extends FormRequest
         return [
             'name' => "required|string|max:255|unique:categories,name,NULL,id,user_id,$userId,type,$type",
             'type' => "required|in:$categoryTypes",
-            'active' => "sometimes|boolean",
+            'icon' => "sometimes|string|max:50|regex:/^[a-z0-9]+(-[a-z0-9]+)*$/",
             'color' => ['sometimes', Rule::in(array_column(CategoryColor::cases(), 'value'))],
+            'active' => "sometimes|boolean",
         ];
     }
 }

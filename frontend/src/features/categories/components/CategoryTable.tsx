@@ -88,7 +88,7 @@ export function CategoryTable() {
                                 <TableRow key={item.id} hover>
                                     <TableCell>
                                         <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-                                            <CategoryAvatar name={item.name} color={item.color} size={28} />
+                                            <CategoryAvatar name={item.icon} color={item.color} size={28} />
                                             <Typography variant="body2" sx={{ fontWeight: 500 }}>
                                                 {item.name}
                                             </Typography>
