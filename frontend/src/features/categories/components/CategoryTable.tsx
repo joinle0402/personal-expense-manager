@@ -25,7 +25,7 @@ import Typography from '@mui/material/Typography';
 import { CategoryAvatar } from '@/features/categories/components/CategoryAvatar.tsx';
 
 export function CategoryTable() {
-    const openDialog = useCategoryStore((state: CategoryStoreState) => state.openDialog);
+    const openForm = useCategoryStore((state: CategoryStoreState) => state.openForm);
     const openDelete = useCategoryStore((state: CategoryStoreState) => state.openDelete);
     const setPage = useCategoryStore((state: CategoryStoreState) => state.setPage);
     const setLimit = useCategoryStore((state: CategoryStoreState) => state.setLimit);
@@ -101,7 +101,7 @@ export function CategoryTable() {
                                         <CategoryActiveSwitch category={item} />
                                     </TableCell>
                                     <TableCell align="right">
-                                        <IconButton color="info" onClick={() => openDialog('edit', item)}>
+                                        <IconButton color="info" onClick={() => openForm('edit', item)}>
                                             <EditIcon />
                                         </IconButton>
                                         <IconButton color="error" onClick={() => openDelete(item)}>

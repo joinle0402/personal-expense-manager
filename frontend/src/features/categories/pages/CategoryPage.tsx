@@ -4,18 +4,18 @@ import Stack from '@mui/material/Stack';
 import { CategoryTable } from '@/features/categories/components/CategoryTable.tsx';
 import { DeleteCategoryDialog } from '@/features/categories/components/DeleteCategoryDialog.tsx';
 import { CategoryFilterBar } from '@/features/categories/components/CategoryFilterBar.tsx';
-import { CategoryFormDialog } from '@/features/categories/components/CategoryFormDialog.tsx';
 import { type CategoryStoreState, useCategoryStore } from '@/features/categories/stores/useCategoryStore.ts';
+import { CategoryFormDrawer } from '@/features/categories/components/CategoryFormDrawer.tsx';
 
 export function CategoryPage() {
-    const openDialog = useCategoryStore((state: CategoryStoreState) => state.openDialog);
+    const openForm = useCategoryStore((state: CategoryStoreState) => state.openForm);
     return (
         <Stack spacing={2} sx={{ height: 'calc(100vh - 64px - 48px)', minHeight: 0 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
                 <Typography variant="h5" sx={{ flexGrow: 1 }}>
                     Danh mục thu chi
                 </Typography>
-                <Button variant="contained" startIcon={<AddIcon />} onClick={() => openDialog('create')}>
+                <Button variant="contained" startIcon={<AddIcon />} onClick={() => openForm('create')}>
                     Thêm danh mục
                 </Button>
             </Box>
@@ -28,7 +28,7 @@ export function CategoryPage() {
                 <CategoryTable />
             </Box>
 
-            <CategoryFormDialog />
+            <CategoryFormDrawer />
             <DeleteCategoryDialog />
         </Stack>
     );
