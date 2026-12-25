@@ -12,8 +12,6 @@ export function CategoryFormDrawer() {
     const { mutateAsync: onUpdate, isPending: isUpdating } = useUpdateCategory();
     const isPending = isCreating || isUpdating;
 
-    console.log(isOpenForm, formTarget);
-
     const handleDrawerClose = () => {
         if (isPending) return;
         hideForm();
